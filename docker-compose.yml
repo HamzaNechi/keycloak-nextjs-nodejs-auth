@@ -4,6 +4,7 @@ services:
     container_name: keycloak-learning
     command: start-dev
     environment:
+      KC_HOSTNAME: http://keycloak:8080
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
     volumes:
@@ -18,7 +19,7 @@ services:
     container_name: backend-learning
     environment:
       PORT: 3001
-      KEYCLOAK_ISSUER: http://localhost:8080/realms/learning-realm
+      KEYCLOAK_ISSUER: http://keycloak:8080/realms/learning-realm
       KEYCLOAK_JWKS_URI: http://keycloak:8080/realms/learning-realm/protocol/openid-connect/certs
     ports:
       - "3001:3001"
